@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUG GAL//OFFCIAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-green: #a3e635;
+            --dark-bg: #050801;
+            --panel-bg: rgba(13, 26, 5, 0.95);
+            --font-main: 'Share Tech Mono', monospace;
+            --font-title: 'Orbitron', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+
+        body {
+            background-color: var(--dark-bg);
+            background-image: radial-gradient(circle at 50% 0%, #0d1a05 0%, #050801 80%);
+            color: white;
+            font-family: var(--font-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--panel-bg);
+            border: 1px solid rgba(163, 230, 53, 0.3);
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+            text-align: center;
+        }
+
+        .header { margin-bottom: 35px; }
+
+        .title {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            color: var(--neon-green);
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px var(--neon-green);
+            text-transform: uppercase;
+        }
+
+        .sub-title {
+            font-size: 0.7rem;
+            color: var(--neon-green);
+            letter-spacing: 4px;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+
+        /* --- Form Styles --- */
+        .input-group { margin-bottom: 20px; text-align: left; position: relative; }
+        .input-group label {
+            display: block;
+            color: var(--neon-green);
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 38px;
+            color: var(--neon-green);
+            z-index: 1;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(163, 230, 53, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-family: var(--font-main);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(to right, #a3e635, #65a30d);
+            color: #000;
+            font-family: var(--font-title);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:hover { box-shadow: 0 0 20px var(--neon-green); transform: translateY(-2px); }
+
+        /* --- Sections Control --- */
+        #bug-panel, #confirm-panel, #success-screen { display: none; }
+
+        .table-mini {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+            background: rgba(0,0,0,0.4);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(163, 230, 53, 0.2);
+        }
+        .table-mini td { padding: 15px; border: 1px solid rgba(163, 230, 53, 0.1); font-size: 0.85rem; text-align: left; }
+
+        .success-msg {
+            font-family: var(--font-title);
+            color: var(--neon-green);
+            font-size: 1.5rem;
+            margin-top: 20px;
+            text-shadow: 0 0 10px var(--neon-green);
+            animation: glitch 1s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: skew(0deg); }
+            20% { transform: skew(2deg); }
+            40% { transform: skew(-2deg); }
+            60% { transform: skew(1deg); }
+            100% { transform: skew(0deg); }
+        }
+
+        .footer { margin-top: 25px; font-size: 0.65rem; color: #555; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="title">BUG GAL//OFFCIAL</div>
+        <div class="sub-title">SYSTEM ACCESS GATEWAY</div>
+    </div>
+
+    <div id="login-panel">
+        <div class="input-group">
+            <label>USERNAME ID</label>
+            <i class="fas fa-user-shield"></i>
+            <input type="text" id="user-in" placeholder="Enter Username">
+        </div>
+        <div class="input-group">
+            <label>SECURITY KEY</label>
+            <i class="fas fa-key"></i>
+            <input type="password" id="pass-in" placeholder="Enter Password">
+        </div>
+        <button class="btn" onclick="login()">INITIALIZE <i class="fas fa-power-off"></i></button>
+    </div>
+
+    <div id="bug-panel">
+        <div class="input-group">
+            <label>TARGET NUMBER</label>
+            <i class="fas fa-phone-alt"></i>
+            <input type="number" id="target-num" placeholder="628xxxxxx">
+        </div>
+        <div class="input-group">
+            <label>SELECT BUG TYPE</label>
+            <i class="fas fa-bug"></i>
+            <select id="bug-type">
+                <option value="DELAY HARD">DELAY HARD</option>
+                <option value="BLNK">BLNK</option>
+                <option value="FORCLOSE">FORCLOSE</option>
+                <option value="CRASH IOS">CRASH IOS</option>
+            </select>
+        </div>
+        <button class="btn" onclick="goToConfirm()">PREPARE PAYLOAD</button>
+    </div>
+
+    <div id="confirm-panel">
+        <h3 style="color: var(--neon-green); font-size: 0.9rem; margin-bottom: 10px; font-family: var(--font-title);">CONFIRMATION PANEL</h3>
+        <table class="table-mini">
+            <tr><td>TARGET</td><td id="res-num" style="color:var(--neon-green); text-align:right">-</td></tr>
+            <tr><td>BUG TYPE</td><td id="res-bug" style="color:var(--neon-green); text-align:right">-</td></tr>
+            <tr><td>STATUS</td><td style="text-align:right">READY</td></tr>
+        </table>
+        <button class="btn" onclick="sendBug()">SEND BUG <i class="fas fa-paper-plane"></i></button>
+    </div>
+
+    <div id="success-screen">
+        <div style="padding: 20px;">
+            <i class="fas fa-check-double" style="font-size: 4rem; color: var(--neon-green);"></i>
+            <div class="success-msg">BUG SUCSES</div>
+            <p style="font-size: 0.7rem; margin-top: 10px; color: #888;">System infection complete.</p>
+        </div>
+        <button class="btn" style="background: transparent; border: 1px solid var(--neon-green); color: var(--neon-green);" onclick="location.reload()">RESTART SYSTEM</button>
+    </div>
+
+    <div class="footer">
+        ENCRYPTED CONNECTION V.5.0 ● STABLE
+    </div>
+</div>
+
+<script>
+    function login() {
+        const u = document.getElementById('user-in').value;
+        const p = document.getElementById('pass-in').value;
+        
+        // Kredensial: gal / 12
+        if(u === "gal" && p === "12") {
+            document.getElementById('login-panel').style.display = 'none';
+            document.getElementById('bug-panel').style.display = 'block';
+        } else {
+            alert("ACCESS DENIED: Credentials Invalid!");
+        }
+    }
+
+    function goToConfirm() {
+        const num = document.getElementById('target-num').value;
+        const bug = document.getElementById('bug-type').value;
+        if(!num) return alert("Please enter a target number!");
+        
+        document.getElementById('res-num').innerText = num;
+        document.getElementById('res-bug').innerText = bug;
+        document.getElementById('bug-panel').style.display = 'none';
+        document.getElementById('confirm-panel').style.display = 'block';
+    }
+
+    function sendBug() {
+        const btn = document.querySelector('#confirm-panel .btn');
+        btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> UPLOADING...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            document.getElementById('confirm-panel').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'block';
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
